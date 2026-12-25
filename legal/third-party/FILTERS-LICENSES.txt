@@ -1,0 +1,33 @@
+EasyList and EasyPrivacy — licence notice
+=========================================
+
+Used by QSDEC Browser under Creative Commons Attribution-ShareAlike 3.0
+Unported (CC BY-SA 3.0, or any later version), chosen from the project's
+dual licence (GNU GPL v3 or later / CC BY-SA 3.0 or later).
+
+Attribution: "The EasyList authors (https://easylist.to/)"
+Source lists:
+- https://easylist.to/easylist/easylist.txt
+- https://easylist.to/easylist/easyprivacy.txt
+
+Full licence page: https://easylist.to/pages/licence.html
+CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/
+GPLv3 (original alternative): https://www.gnu.org/licenses/gpl-3.0.html
+
+EasyList Cookie (fanboy-cookiemonster)
+======================================
+Not included in the QSDEC Browser installer. It can be loaded only after the
+User consents to filter-list updates (enabled auto-update or manual update).
+
+RU AdList — licence notice
+==========================
+File: ruadlist.txt (advblock.txt)
+Licence: CC-BY 3.0 — http://creativecommons.org/licenses/by/3.0/
+Source: https://raw.githubusercontent.com/easylist/ruadlist/master/advblock.txt
+Authorship: project created by Akuma (DemonSat), with fragments from other
+lists as noted in the file header.
+
+Full licence texts included in this directory:
+- CC-BY-SA-3.0.txt — Creative Commons Attribution-ShareAlike 3.0 Unported
+- CC-BY-3.0.txt — Creative Commons Attribution 3.0 Unported
+- GPL-3.0.txt — GNU General Public License version 3 (original EasyList alternative)

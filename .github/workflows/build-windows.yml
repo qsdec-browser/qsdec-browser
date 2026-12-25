@@ -1,0 +1,39 @@
+name: Build Windows portable
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Package portable app
+        run: node scripts/pack.js
+
+      - name: Create portable ZIP
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path package-root/QSDECBrowser-1.5.0-win64 | Out-Null
+          Copy-Item -Path 'dist/QSDEC Browser-win32-x64/*' -Destination 'package-root/QSDECBrowser-1.5.0-win64' -Recurse
+          Compress-Archive -Path 'package-root/QSDECBrowser-1.5.0-win64' -DestinationPath 'QSDECBrowser-1.5.0-win64-protected.zip' -CompressionLevel Optimal
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: QSDECBrowser-1.5.0-win64-protected
+          path: QSDECBrowser-1.5.0-win64-protected.zip

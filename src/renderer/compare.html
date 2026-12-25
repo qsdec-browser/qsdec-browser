@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: http:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:">
+<title>QSDEC Browser — Сравнение страниц</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg, #0f0d1a); color: var(--text, #ece9ff); }
+  #cmp-wrap { display: flex; flex-direction: column; height: 100vh; background: #0f0d1a; color: #ece9ff; font-family: "Segoe UI", system-ui, sans-serif; }
+  #cmp-bar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #171428; border-bottom: 1px solid rgba(255,255,255,.1); flex: none; flex-wrap: wrap; }
+  #cmp-bar .cmp-title { font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+  #cmp-bar .cmp-sp { flex: 1; }
+  #cmp-panes { flex: 1; display: flex; min-height: 0; gap: 2px; background: rgba(255,255,255,.08); }
+  .cmp-pane { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #0f0d1a; }
+  .cmp-head { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: #1c1830; font-size: 12px; flex: none; }
+  .cmp-head input { flex: 1; min-width: 0; background: #0f0d1a; color: #ece9ff; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 5px 8px; font-size: 12px; }
+  .cmp-pane webview { flex: 1; width: 100%; min-height: 0; }
+  .cmp-btn { background: #2a2444; color: #ece9ff; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 5px 10px; font-size: 12px; cursor: pointer; }
+  .cmp-btn:hover { background: #3a3160; }
+  .cmp-btn.primary { background: #8b5cf6; border-color: #8b5cf6; }
+  #cmp-diff-out { display: none; flex: none; max-height: 34vh; overflow: auto; padding: 8px 12px; background: #12101f; border-top: 1px solid rgba(255,255,255,.1); font-size: 12px; white-space: pre-wrap; }
+  #cmp-diff-out.on { display: block; }
+  #cmp-diff-out .dl { color: #fca5a5; }
+  #cmp-diff-out .dr { color: #86efac; }
+  #cmp-sync { font-size: 12px; display: inline-flex; align-items: center; gap: 4px; }
+</style>
+</head>
+<body>
+<div id="cmp-wrap">
+  <div id="cmp-bar">
+    <div class="cmp-title">QSDEC Browser · Сравнение страниц</div>
+    <label id="cmp-sync"><input type="checkbox" id="cmp-sync-chk"> Синхронная прокрутка</label>
+    <div class="cmp-sp"></div>
+    <button class="cmp-btn" id="cmp-diff">Сравнить текст</button>
+    <button class="cmp-btn" id="cmp-refresh">Обновить обе</button>
+    <button class="cmp-btn" id="cmp-open-left">Открыть левую в браузере</button>
+    <button class="cmp-btn" id="cmp-open-right">Открыть правую в браузере</button>
+  </div>
+  <div id="cmp-panes">
+    <div class="cmp-pane">
+      <div class="cmp-head"><b>Слева</b><input id="cmp-in-a" placeholder="https://…" value=""><button class="cmp-btn" id="cmp-go-a">Перейти</button><button class="cmp-btn" data-cmp-close="a">Закрыть</button></div>
+      <webview id="cmp-wv-a" allowpopups></webview>
+    </div>
+    <div class="cmp-pane">
+      <div class="cmp-head"><b>Справа</b><input id="cmp-in-b" placeholder="https://…" value=""><button class="cmp-btn" id="cmp-go-b">Перейти</button><button class="cmp-btn" data-cmp-close="b">Закрыть</button></div>
+      <webview id="cmp-wv-b" allowpopups></webview>
+    </div>
+  </div>
+  <div id="cmp-diff-out"></div>
+</div>
+<script src="compare.js"></script>
+</body>
+</html>

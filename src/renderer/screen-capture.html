@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'self'; script-src 'self'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QSDEC Browser — доступ к экрану</title>
+  <link rel="stylesheet" href="screen-capture.css">
+</head>
+<body>
+  <main class="sc-wrap">
+    <header class="sc-head">
+      <div class="sc-kicker">QSDEC Browser</div>
+      <h1 id="sc-title">Доступ к экрану</h1>
+      <p id="sc-subtitle">Выберите экран или окно, которым хотите поделиться.</p>
+    </header>
+    <div class="sc-origin" id="sc-origin"></div>
+    <div class="sc-note" id="sc-note"></div>
+    <section id="sc-sources" class="sc-sources" aria-label="Источники"></section>
+    <footer class="sc-foot">
+      <button type="button" class="sc-btn" id="sc-cancel">Отмена</button>
+      <button type="button" class="sc-btn sc-primary" id="sc-share" disabled>Поделиться</button>
+    </footer>
+  </main>
+  <script src="screen-capture.js"></script>
+</body>
+</html>

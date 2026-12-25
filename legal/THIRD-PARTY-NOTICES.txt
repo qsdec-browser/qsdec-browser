@@ -1,0 +1,44 @@
+QSDEC BROWSER — УВЕДОМЛЕНИЯ О СТОРОННИХ КОМПОНЕНТАХ
+Редакция от 25.12.2026 (ред. 8)
+Применяется к выпуску QSDEC Browser 1.5.0.
+
+© 2026 dmitriyrp_ru (Qsdec Browser). Все права защищены.
+Автор и правообладатель: dmitriyrp_ru (псевдоним автора Qsdec Browser). Контакт: qsdec.ru@gmail.com.
+
+1. Назначение
+
+1.1. Документ содержит сведения о сторонних компонентах, включённых в QSDEC Browser 1.5.0 или используемых с ним.
+1.2. Оригинальные материалы QSDEC Browser распространяются на условиях проприетарной лицензии (LICENSE.txt / EULA.txt). Сторонние компоненты не становятся проприетарными материалами проекта.
+1.3. Каждый сторонний компонент остаётся под лицензией своего правообладателя. Если такая лицензия предоставляет права, не предоставляемые лицензией проекта, в отношении этого компонента действует его лицензия.
+1.4. Тексты лицензий и уведомления сторонних компонентов включены в каталог legal/third-party/ и в состав дистрибутива (включая LICENSES.chromium.html для Electron/Chromium); полные тексты GPLv3, CC BY-SA 3.0 и CC-BY 3.0 включены отдельными файлами GPL-3.0.txt, CC-BY-SA-3.0.txt и CC-BY-3.0.txt, а уведомление о фильтр-списках — в FILTERS-LICENSES.txt. Наличие LICENSES.chromium.html в корне сборки и файлов legal/third-party в resources/legal подтверждено при проверке сборки 1.5.0.
+
+2. Компоненты
+
+2.1. Electron 45.8.2 — MIT; уведомления Electron contributors и GitHub Inc. Electron включает Node.js, Chromium, FFmpeg, ICU и другие компоненты с отдельными лицензиями, перечисленными в LICENSES.chromium.html и уведомлениях конкретной поставки.
+2.2. Chromium и встроенные компоненты Electron — BSD-подобные и иные лицензии, указанные в уведомлениях поставки Chromium/Electron.
+2.3. @ghostery/adblocker 2.20.3, @ghostery/adblocker-content 2.20.3, @ghostery/adblocker-electron 2.20.3, @ghostery/adblocker-electron-preload 2.20.3, @ghostery/adblocker-extended-selectors 2.20.3, @ghostery/url-parser 1.3.1 — MPL-2.0; правообладатель Ghostery GmbH.
+2.4. @remusao/guess-url-type 2.1.0, @remusao/small 2.1.0, @remusao/smaz 2.2.0, @remusao/smaz-compress 2.2.0, @remusao/smaz-decompress 2.2.0, @remusao/trie 2.1.0 — MPL-2.0.
+2.5. qrcode-generator 2.0.4 (включая src/renderer/vendor/qrcode.js) — MIT; автор Kazuhiko Arase.
+2.6. tldts-core 7.6.10 и tldts-experimental 7.6.10 — MIT; автор — Rémi Berson (remusao, https://github.com/remusao/tldts); Thomas Parisot указан в npm-метаданных среди участников (contributors).
+2.7. Дополнительные пакеты, указанные в package-lock.json как production-зависимости (в составе сборки 1.5.0; undici может включаться как необязательная зависимость): @electron/get 5.1.1 — MIT; @electron-internal/extract-zip 1.0.11 — MIT; @types/node 24.19.5 — MIT; debug 4.4.3 — MIT; env-paths 3.0.0 — MIT; graceful-fs 4.2.12 — BlueOak-1.0.0; ms 2.1.3 — MIT; progress 2.0.3 — MIT; semver 7.8.6 — ISC; sumchecker 3.0.1 — Apache-2.0; undici 7.30.5 — MIT; undici-types 7.24.6 — MIT.
+2.8. Инструменты сборки (не входят в распространяемую сборку): @electron/packager 20.3.1 — BSD-2-Clause; @electron/fuses 2.1.3 — MIT.
+2.9. Фильтр-списки:
+- EasyList и EasyPrivacy — используются на условиях Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0, или более поздней версии) в соответствии с двойным лицензированием проекта EasyList; атрибуция — The EasyList authors; исходные списки: https://easylist.to/easylist/easylist.txt и https://easylist.to/easylist/easyprivacy.txt; сведения о лицензии: https://easylist.to/pages/licence.html. В сборке используются файлы EasyList и EasyPrivacy от 2026-12-21.
+- RU AdList — CC-BY 3.0 (http://creativecommons.org/licenses/by/3.0/); автор Akuma (DemonSat) и участники проекта; исходный список: https://raw.githubusercontent.com/easylist/ruadlist/master/advblock.txt (файл advblock.txt из репозитория easylist/ruadlist).
+- EasyList Cookie (fanboy-cookiemonster) — не входит в поставляемый установщик; может загружаться только после согласия Пользователя на обновление фильтр-списков (при включённом автообновлении или ручном обновлении).
+- Полные тексты лицензий фильтр-списков включены в каталог legal/third-party/: GPL-3.0.txt (GNU GPL v3 — одна из двух лицензий в рамках двойного лицензирования EasyList, наряду с CC BY-SA 3.0), CC-BY-SA-3.0.txt (CC BY-SA 3.0 Unported), CC-BY-3.0.txt (CC BY 3.0 Unported); краткие уведомления и ссылки — в FILTERS-LICENSES.txt.
+
+3. Сохранение уведомлений и MPL-2.0
+
+3.1. Уведомления об авторских правах и тексты сторонних лицензий сохраняются в копиях и дистрибутивах в объёме, требуемом применимыми лицензиями.
+3.2. Проприетарная LICENSE.txt не отменяет и не заменяет MIT, MPL-2.0, BSD, GPL, Creative Commons или иные лицензии сторонних правообладателей.
+3.3. Файлы MPL-2.0-компонентов (@ghostery/* и @remusao/* версий, указанных в package-lock.json) в коде проекта не изменялись: собственных патчей и модификаций исходных файлов этих библиотек проект не вносит. Доступность исходного кода этих компонентов обеспечивается официальным репозиторием https://github.com/qsdec-browser/qsdec-browser (файлы package.json и package-lock.json с точными версиями) и архивом исходников в GitHub Release; исходные пакеты также доступны в npm. Текст MPL-2.0 включён в legal/third-party/MPL-2.0.txt. Просмотр исходного кода проекта в репозитории разрешён; копирование, модификация, распространение и иное использование оригинальных материалов проекта ограничены LICENSE.txt и SOURCE-CODE-LICENSE.txt.
+3.4. При удалении, замене или обновлении компонента документ обновляется по фактическому составу конкретного релиза; версии сверяются с package-lock.json и итоговой сборкой.
+
+4. Контакты
+
+4.1. Автор и правообладатель: dmitriyrp_ru (псевдоним автора Qsdec Browser).
+4.2. По вопросам уведомлений и лицензирования: qsdec.ru@gmail.com.
+4.3. Публично указываются только псевдоним автора dmitriyrp_ru и контактный e-mail qsdec.ru@gmail.com; ФИО, адрес, телефон, ИНН, ОГРН/ОГРНИП не раскрываются и предоставляются по письменному запросу на qsdec.ru@gmail.com в случаях, предусмотренных законодательством РФ.
+
+dmitriyrp_ru (Qsdec Browser). © 2026.

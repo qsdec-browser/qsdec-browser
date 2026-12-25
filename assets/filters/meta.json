@@ -1,0 +1,36 @@
+{
+  "builtAt": 1797884076592,
+  "lists": [
+    {
+      "key": "easylist",
+      "title": "EasyList",
+      "url": "https://easylist.to/easylist/easylist.txt",
+      "ok": true,
+      "bytes": 2201503,
+      "lines": 84166
+    },
+    {
+      "key": "easyprivacy",
+      "title": "EasyPrivacy",
+      "url": "https://easylist.to/easylist/easyprivacy.txt",
+      "ok": true,
+      "bytes": 1533071,
+      "lines": 57912
+    },
+    {
+      "key": "ruadlist",
+      "title": "RU AdList",
+      "url": "https://raw.githubusercontent.com/easylist/ruadlist/master/advblock.txt",
+      "ok": true,
+      "bytes": 1116071,
+      "lines": 27849
+    },
+    {
+      "key": "cookiemonster",
+      "title": "EasyList Cookie",
+      "url": "https://secure.fanboy.co.nz/fanboy-cookiemonster.txt",
+      "ok": false,
+      "error": "terminated"
+    }
+  ]
+}

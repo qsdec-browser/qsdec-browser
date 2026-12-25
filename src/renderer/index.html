@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: http:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:">
+<title>QSDEC Browser</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="qsdec-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <filter id="cb-protanopia" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter>
+    <filter id="cb-deuteranopia" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+    <filter id="cb-tritanopia" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
+    <filter id="cb-achromatopsia" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0"/></filter>
+  </defs>
+</svg>
+<div id="app">
+  <header id="titlebar">
+    <div id="tabstrip">
+      <div id="tabs" role="tablist"></div>
+      <button id="newtab-btn" class="icon-btn strip-btn" data-i18n-title="newTab"></button>
+    </div>
+    <div id="private-badge" class="hidden"><span class="pdot"></span><span data-i18n="privateWindow"></span></div>
+  </header>
+
+  <div id="toolbar">
+    <div class="tb-group">
+      <button id="btn-back" class="icon-btn" data-i18n-title="back"></button>
+      <button id="btn-forward" class="icon-btn" data-i18n-title="forward"></button>
+      <button id="btn-reload" class="icon-btn" data-i18n-title="reload"></button>
+      <button id="btn-home" class="icon-btn" data-i18n-title="home"></button>
+    </div>
+    <div id="address-wrap">
+      <span id="sec-icon"></span>
+      <input id="address-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"/>
+      <span id="zoom-indicator" class="zoom-pill hidden" data-i18n-title="zoomReset"></span>
+      <button id="btn-bookmark" class="icon-btn addr-btn" data-i18n-title="bookmarkThis"></button>
+      <div id="suggestions" class="hidden"></div>
+    </div>
+    <div class="tb-group">
+      <button id="btn-photo-search" class="icon-btn hidden" title="Поиск по фото"></button>
+      <button id="btn-translate" class="icon-btn" title="Перевести страницу"></button>
+      <button id="btn-adblock" class="icon-btn badge-host" title="Блокировщик"><span class="ab-badge badge hidden">0</span></button>
+      <button id="btn-downloads" class="icon-btn badge-host" data-i18n-title="downloads"><span id="dl-badge" class="badge hidden">0</span></button>
+      <button id="btn-private" class="icon-btn" data-i18n-title="newPrivate"></button>
+      <button id="btn-sidebar" class="icon-btn" data-i18n-title="toggleSidebar"></button>
+      <button id="btn-menu" class="icon-btn" data-i18n-title="menu"></button>
+    </div>
+  </div>
+
+  <div id="bookmarks-bar"></div>
+  <div id="mini-player" class="hidden">
+    <span class="mp-cover"></span>
+    <div class="mp-text"><div class="mp-title"></div><div class="mp-artist"></div></div>
+    <button id="mp-prev" class="icon-btn small" title="Предыдущий"></button>
+    <button id="mp-toggle" class="icon-btn small" title="Плей/пауза"></button>
+    <button id="mp-next" class="icon-btn small" title="Следующий"></button>
+  </div>
+
+  <div id="main">
+    <aside id="sidebar">
+      <div id="sidebar-rail"></div>
+      <div id="sidebar-panel">
+        <div id="sidebar-header">
+          <div id="sidebar-drag"><span id="sidebar-title"></span></div>
+          <button id="sidebar-move" class="icon-btn small" data-i18n-title="moveSidebar"></button>
+          <button id="sidebar-close" class="icon-btn small" title="Свернуть панель"></button>
+        </div>
+        <div id="sidebar-body"></div>
+      </div>
+      <div id="sidebar-resizer"></div>
+    </aside>
+    <div id="content">
+      <div id="http-warning" class="hidden">
+        <span id="http-warning-text"></span>
+        <button id="http-warning-ok" class="btn tiny"></button>
+      </div>
+      <div id="viewport">
+        <div id="webviews"></div>
+        <div id="internal-pages"></div>
+        <div id="error-overlay" class="hidden"></div>
+        <div id="find-bar" class="hidden">
+          <input id="find-input" type="text" spellcheck="false" autocomplete="off" data-i18n-ph="findPlaceholder"/>
+          <span id="find-count"></span>
+          <button id="find-prev" class="icon-btn small" data-i18n-title="findPrev"></button>
+          <button id="find-next" class="icon-btn small" data-i18n-title="findNext"></button>
+          <button id="find-close" class="icon-btn small" data-i18n-title="close"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="wizard" class="hidden"></div>
+  <div id="modal-root"></div>
+  <div id="ctx-root"></div>
+  <div id="toasts"></div>
+</div>
+<script src="../shared/project-meta.js"></script>
+<script src="i18n.js"></script>
+<script src="core.js"></script>
+<script src="lazy-modules.js"></script>
+<script src="pages.js"></script>
+<script src="pages-citations-compare.js"></script>
+<script src="features.js"></script>
+<script src="extrafeatures.js"></script>
+<script src="text-only-mode.js"></script>
+<script src="page-insights.js"></script>
+<script src="v10.js"></script>
+<script src="fonts.js"></script>
+<script src="tab-url-guard.js"></script>
+<script src="app.js"></script>
+<script src="v11.js"></script>
+<script src="v12.js"></script>
+<script src="search-engines-ui.js"></script>
+<script src="jump-bar.js"></script>
+<script src="v13.js"></script>
+<script src="tabs-window-settings.js"></script>
+<script src="extensions-ui.js"></script>
+<script src="v14.js"></script>
+<script src="v15.js"></script>
+<script src="v16.js"></script>
+<script src="legal.js"></script>
+</body>
+</html>
